@@ -29,7 +29,7 @@
         pre-commit
         podman
         opam
-        codeberg-cli
+        forgejo-cli
         ruff
         pypy3
         curl
