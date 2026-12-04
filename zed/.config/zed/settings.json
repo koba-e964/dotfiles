@@ -42,4 +42,13 @@
     "light": "One Light",
     "dark": "One Dark",
   },
+  "languages": {
+    "Rust": {
+      "enable_language_server": false,
+    },
+    "JSONC": {
+      "format_on_save": "on",
+      "formatter": "prettier",
+    },
+  },
 }
