@@ -168,5 +168,7 @@ export PATH="/opt/homebrew/lib/ruby/gems/3.4.0/bin:''${PATH}"
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
     '';
 }

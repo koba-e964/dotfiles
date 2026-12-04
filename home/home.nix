@@ -32,5 +32,6 @@
         codeberg-cli
         ruff
         pypy3
+        curl
     ];
 }
