@@ -170,6 +170,9 @@ export PATH="/opt/homebrew/lib/ruby/gems/3.4.0/bin:''${PATH}"
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
+# lean
+source $HOME/.elan/env
+
 if [ -f ~/.zshrc.local ]; then
   source ~/.zshrc.local
 fi

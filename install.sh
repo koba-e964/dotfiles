@@ -9,10 +9,10 @@ if [ "$(uname)" == "Darwin" ]; then
     if ! command -v brew >/dev/null; then
         /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     fi
-    brew install --quiet \
+    brew install --yes --quiet \
         git openssl@3 git-lfs yq jq go git-crypt binutils binwalk openssh ghc graphviz llvm python@3 nodebrew sqlite rbenv ruby-build xz \
         uv ruby gnupg
-    brew install --cask font-hackgen
+    brew install --yes --cask font-hackgen
 else
     # Linux
     true
@@ -55,9 +55,19 @@ if command -v code >/dev/null; then
     code --list-extensions >vscode-scripts/extensions
 fi
 
-if podman machine list --format json | jq --exit-status 'length == 0'; then
-    podman machine init
-    podman machine start
+# lean
+if ! command -v elan >/dev/null; then
+  (
+    tmp=$(mktemp) || exit 1
+    trap 'rm -f "${tmp}"' EXIT
+
+    # 2026-12-18
+    expected=fe4835498a003b59977ca91e4c2a359ae6636047d8e101e53913b7bcd4a70446c0e3610d38685c1c8abc164fbc906514
+
+    curl -fsSL https://elan.lean-lang.org/elan-init.sh -o "${tmp}" &&
+      printf '%s  %s\n' "${expected}" "${tmp}" | sha384sum -c - &&
+      sh "${tmp}"
+  )
 fi
 
 echo "Dotfiles setup complete!"
