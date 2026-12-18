@@ -1,7 +1,6 @@
 charliermarsh.ruff
 dbaeumer.vscode-eslint
 esbenp.prettier-vscode
-github.copilot-chat
 golang.go
 leanprover.lean4
 mathematic.vscode-latex
@@ -19,8 +18,8 @@ ms-vscode-remote.remote-containers
 ms-vscode.hexeditor
 ms-vscode.makefile-tools
 nomicfoundation.hardhat-solidity
-openai.chatgpt
 rust-lang.rust-analyzer
 tamasfe.even-better-toml
+tombi-toml.tombi
 twxs.cmake
 typescriptteam.native-preview
